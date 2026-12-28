@@ -47,4 +47,6 @@ In `find` both conditions must hold: the shop of the login **and** whatever the 
 - A new document that claims to belong to the south shop is saved for the north shop.
 - On a real MongoDB: a search with the exact words of the other shop's note, and a search with the trick itself, return only notes of the north shop.
 
-**Where it ran:** with the stand-in in memory. Not yet on a real MongoDB.
+**Where it ran:** on 28 December 2026 with the stand-in in memory, and on MongoDB 8.0.40 and 8.3.18 in MongoDB's image for local work (`mongodb/mongodb-atlas-local`), on a free GitHub computer with Python 3.12 and PyMongo 4.20.3.
+
+The search by meaning was tested on the real MongoDB only.

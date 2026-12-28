@@ -63,4 +63,6 @@ For the quality of the vector search itself, chapter 5 has a program that compar
 - Two versions, three runs: the cost is added up for each run first. The old version costs $0.03 a run on average, the new one $0.006. The numbers are invented for the test.
 - On a real MongoDB the same works in a time series collection.
 
-**Where it ran:** with the stand-in in memory. Not yet on a real MongoDB.
+**Where it ran:** on 28 December 2026 with the stand-in in memory, and on MongoDB 8.0.40 and 8.3.18 in MongoDB's image for local work (`mongodb/mongodb-atlas-local`), on a free GitHub computer with Python 3.12 and PyMongo 4.20.3.
+
+The time series collection was tested on the real MongoDB only.

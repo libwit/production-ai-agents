@@ -214,4 +214,6 @@ The run has 20 moments in which the process can die: before and after each of 3 
 - The agent from the demo, stopped after its order, orders a second chain.
 - If two processes want to write the same step, one of them succeeds and the other gets `StepAlreadyWritten`.
 
-**Where it ran:** with the stand-in in memory. Not yet on a real MongoDB.
+**Where it ran:** on 28 December 2026 with the stand-in in memory, and on MongoDB 8.0.40 and 8.3.18 in MongoDB's image for local work (`mongodb/mongodb-atlas-local`), on a free GitHub computer with Python 3.12 and PyMongo 4.20.3.
+
+On the real MongoDB a real process was killed twice. Killed after looking up the repair, the run was finished by a new process. Killed after the order, the new process asked for a person.

@@ -91,4 +91,6 @@ There is a small gap between handling a message and saving the bookmark. After a
 - On a real MongoDB: eight workers share 200 jobs, and each job is taken exactly once.
 - On a real MongoDB: the listener stops after the first message, two more arrive, it crashes after handling the second one, and in the end there are exactly three jobs.
 
-**Where it ran:** with the stand-in in memory. Not yet on a real MongoDB.
+**Where it ran:** on 28 December 2026 with the stand-in in memory, and on MongoDB 8.0.40 and 8.3.18 in MongoDB's image for local work (`mongodb/mongodb-atlas-local`), on a free GitHub computer with Python 3.12 and PyMongo 4.20.3.
+
+The listener and the eight workers were tested on the real MongoDB only.

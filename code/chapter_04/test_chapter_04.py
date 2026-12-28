@@ -1,6 +1,8 @@
+from contextlib import nullcontext
 from datetime import datetime, timedelta, timezone
 
 import pytest
+from pymongo.errors import OperationFailure
 
 from chapter_04.search import find_memories, hybrid_search, indexes
 from conftest import needs_mongodb, toy_vector, wait_for_indexes, wait_until
@@ -49,8 +51,23 @@ def test_both_rankings_are_limited_to_the_shop():
     assert rankings["words"][0]["$search"]["compound"]["filter"] == [{"equals": {"path": "shop_id", "value": "north"}}]
 
 
+def joins_rankings(db):
+    return db.client.server_info()["versionArray"][:2] >= [8, 2]
+
+
+@needs_mongodb
+def test_from_which_version_mongodb_joins_two_rankings(db):
+    """The documentation says 8.0. MongoDB's image for local work refuses it in 8.0 and does it from 8.2 on."""
+    db.memories.insert_one({"_id": "one"})
+    both = [{"$rankFusion": {"input": {"pipelines": {"up": [{"$sort": {"_id": 1}}], "down": [{"$sort": {"_id": -1}}]}}}}]
+    with nullcontext() if joins_rankings(db) else pytest.raises(OperationFailure, match="rankFusion"):
+        assert len(list(db.memories.aggregate(both))) == 1
+
+
 @needs_mongodb
 def test_hybrid_search_and_the_gap_on_a_real_database(db):
+    if not joins_rankings(db):
+        pytest.skip("this MongoDB does not join rankings, see the test above")
     db.memories.insert_many([
         memory("worn", "north", "the chain is worn and must be replaced", AN_HOUR_AGO),
         memory("bell", "north", "the customer wants a louder bell", AN_HOUR_AGO),

@@ -46,7 +46,7 @@ python -m venv .venv
 
 Without `MONGODB_URI` the tests use a stand-in in memory. **The stand-in checks our logic. It proves nothing about MongoDB itself.** The tests that need the real thing are then skipped and say so.
 
-With a MongoDB that has search, all tests run. One way is MongoDB's own image for local work:
+With a MongoDB 8.2 or later that has search, all tests run. On 8.0 one test is skipped, because our local 8.0 refused `$rankFusion`; `programs/chapter-04.md` has the details. One way is MongoDB's own image for local work:
 
 ```
 docker run -d -p 27017:27017 mongodb/mongodb-atlas-local:8.3.18

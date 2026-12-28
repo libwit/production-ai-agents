@@ -77,6 +77,18 @@ The tests use a function that counts words and turns the counts into a list of n
 - A new memory is found although the search index does not know it, and it comes first.
 - A memory that is found both ways comes once.
 - Both rankings contain the limit to one shop.
-- On a real MongoDB: the worn chain is found first, the chain of the other shop is never found, and a new memory is there at once through `find_memories`, before the search index has it.
+- On a real MongoDB 8.3: the worn chain is found first, the chain of the other shop is never found, and a new memory is there at once through `find_memories`, before the search index has it.
 
-**Where it ran:** with the stand-in in memory. Not yet on a real MongoDB.
+**Where it ran:** on 28 December 2026 with the stand-in in memory, and on MongoDB 8.0.40 and 8.3.18 in MongoDB's image for local work (`mongodb/mongodb-atlas-local`), on a free GitHub computer with Python 3.12 and PyMongo 4.20.3.
+
+**Our own finding about versions.** MongoDB's documentation gives 8.0 as the first version for `$rankFusion`. In MongoDB's image for local work we saw something else:
+
+| Version | `$rankFusion` |
+|---|---|
+| 8.0.0 | the stage is unknown |
+| 8.0.24 and 8.0.40 | refused: "not allowed with the current configuration" |
+| 8.2.0, 8.2.11, 8.3.2 and 8.3.18 | works |
+
+We did not test Atlas, where it may be switched on for 8.0. So try one small query on your own system before you plan with it. Without `$rankFusion` you can join the two rankings in your own program: for each list a memory gets 1 divided by (60 plus its place), and the sums give the new order.
+
+**How long was the gap?** On 8.3.18 the search knew a new memory after 0.81 seconds. That is one measurement with one new document on a quiet computer. It says nothing about Atlas under load.

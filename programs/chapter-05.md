@@ -176,4 +176,6 @@ Smaller vectors save memory, and the search gets less exact. How much less depen
 - The estimator has 12 tests of its own. Their expected numbers were worked out by hand first.
 - On a real MongoDB: only real texts are measured, a wrong field name stops the program, and three indexes with `none`, `scalar` and `binary` can be searched and measured.
 
-**Where it ran:** with the stand-in in memory. Not yet on a real MongoDB.
+**Where it ran:** on 28 December 2026 with the stand-in in memory, and on MongoDB 8.0.40 and 8.3.18 in MongoDB's image for local work (`mongodb/mongodb-atlas-local`), on a free GitHub computer with Python 3.12 and PyMongo 4.20.3.
+
+The three kinds of storage were tested with 2,000 random vectors of 256 numbers, 20 questions, the 10 best hits and 200 candidates. The recall was 1.0 without quantization, 0.925 with `scalar` and 0.625 with `binary`. Random vectors are a hard and unnatural case. The numbers show that the measurement works, not what your texts will give.

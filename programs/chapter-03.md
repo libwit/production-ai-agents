@@ -64,4 +64,6 @@ Four decisions are in this small class:
 - Forgetting Mira leaves Jon's memories alone.
 - MongoDB removes an expired memory by itself, without any program of ours.
 
-**Where it ran:** with the stand-in in memory. Not yet on a real MongoDB.
+**Where it ran:** on 28 December 2026 with the stand-in in memory, and on MongoDB 8.0.40 and 8.3.18 in MongoDB's image for local work (`mongodb/mongodb-atlas-local`), on a free GitHub computer with Python 3.12 and PyMongo 4.20.3.
+
+On both versions the expired memory was gone 37 seconds after it was written. It had been given one second to live. The clean-up comes round about once a minute, so your number will differ.

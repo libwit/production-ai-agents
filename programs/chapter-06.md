@@ -76,4 +76,6 @@ Nothing in the function `both` calls a language model or another company. The dr
 - The same key gives one order, two keys give two.
 - On a real MongoDB: the last part goes to one booking. A repeated booking keeps it. The next booking is refused and leaves nothing behind.
 
-**Where it ran:** with the stand-in in memory. Not yet on a real MongoDB.
+**Where it ran:** on 28 December 2026 with the stand-in in memory, and on MongoDB 8.0.40 and 8.3.18 in MongoDB's image for local work (`mongodb/mongodb-atlas-local`), on a free GitHub computer with Python 3.12 and PyMongo 4.20.3.
+
+Stock and booking were tested on the real MongoDB only, because the stand-in has no transactions.

@@ -36,4 +36,4 @@ Run it at the end of each release and stop the release if the list is not empty.
 - An index with the right fields and without its rule counts as missing.
 - A database that was prepared by the programs of chapters 2 and 3 is ready.
 
-**Where it ran:** with the stand-in in memory. Not yet on a real MongoDB.
+**Where it ran:** on 28 December 2026 with the stand-in in memory, and on MongoDB 8.0.40 and 8.3.18 in MongoDB's image for local work (`mongodb/mongodb-atlas-local`), on a free GitHub computer with Python 3.12 and PyMongo 4.20.3.

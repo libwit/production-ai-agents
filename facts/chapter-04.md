@@ -4,7 +4,7 @@ Facts about MongoDB's products that chapter 4 uses. The words are ours. Every fa
 
 ## Fact M1
 
-`$rankFusion` needs MongoDB 8.0 or later and works on one collection.
+By MongoDB's documentation `$rankFusion` needs MongoDB 8.0 or later. It works on one collection. In our own run local versions of 8.0 refused it, see the programs page of chapter 4.
 
 - Official page: https://www.mongodb.com/docs/manual/reference/operator/aggregation/rankFusion
 - Read on: 28 December 2026

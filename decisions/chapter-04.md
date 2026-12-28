@@ -12,6 +12,8 @@ These are our opinions, not product facts.
 
 **Join rankings by position first.** Adding up scores of two different searches sounds more exact. But the two scores have different scales, and you need to choose how to bring them together. Start with the join by position. Go to scores only if your own test questions show that it helps.
 
+**Try the join on your own version first.** The documentation and our own run do not agree on the first version that can join two rankings, see the programs page. A small query tells you in a second. If yours cannot do it, join the two lists in your program. That is ten lines and no reason for an upgrade in a hurry.
+
 **What the search costs.** Two indexes on one collection need memory and count towards the limit of small clusters. If your questions are always about meaning, or always about words, take one index.
 
 **When another tool is better.** If your texts live in another system and change there, copying them into MongoDB only to search them gives you a second delay and a second thing to delete from. Search them where they live.

@@ -117,4 +117,6 @@ In chapter 1 the answer and the word "done" were one update. Now they are two wr
 - A run that died between the answer and the word "done" is closed by the next look at unfinished runs.
 - The database refuses a step of an unknown kind.
 
-**Where it ran:** with the stand-in in memory. Not yet on a real MongoDB.
+**Where it ran:** on 28 December 2026 with the stand-in in memory, and on MongoDB 8.0.40 and 8.3.18 in MongoDB's image for local work (`mongodb/mongodb-atlas-local`), on a free GitHub computer with Python 3.12 and PyMongo 4.20.3.
+
+The refusal of an unknown kind was tested on the real MongoDB only, because the stand-in does not check such rules.
