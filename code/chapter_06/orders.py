@@ -1,8 +1,9 @@
 """Actions that can be repeated without doing harm."""
-from dataclasses import replace
 from datetime import datetime, timezone
 
 from pymongo.errors import DuplicateKeyError
+
+from chapter_01.shop import Tool
 
 
 class Supplier:
@@ -19,13 +20,20 @@ class Supplier:
         return f"{self.orders.find_one({'_id': key})['part']} ordered"
 
 
-def with_order_key(tools, supplier, runs, run_id):
-    """The key is the place of the call in the record of the run. A repeated call has the same place, so the same key."""
+def with_order_key(model, run_id):
+    """Adds a key to each order the model decides. The agent saves it with the intention, so whoever repeats the call has the same key."""
 
-    def order_part(part):
-        return supplier.order(f"{run_id}/{len(runs.steps(run_id))}", part)
+    def decide(steps):
+        step = model(steps)
+        if step.get("tool") == "order_part":
+            step = {**step, "arguments": {**step["arguments"], "key": f"{run_id}/{len(steps)}"}}
+        return step
 
-    return {**tools, "order_part": replace(tools["order_part"], do=order_part, safe_to_repeat=True)}
+    return decide
+
+
+def order_tool(supplier):
+    return Tool(lambda part, key: supplier.order(key, part), safe_to_repeat=True)
 
 
 class OutOfStock(Exception):

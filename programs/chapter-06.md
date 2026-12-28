@@ -8,10 +8,11 @@ At the end of chapter 1 the agent still needed a person in 4 of 20 cases, becaus
 
 ```python
 """Actions that can be repeated without doing harm."""
-from dataclasses import replace
 from datetime import datetime, timezone
 
 from pymongo.errors import DuplicateKeyError
+
+from chapter_01.shop import Tool
 
 
 class Supplier:
@@ -28,13 +29,20 @@ class Supplier:
         return f"{self.orders.find_one({'_id': key})['part']} ordered"
 
 
-def with_order_key(tools, supplier, runs, run_id):
-    """The key is the place of the call in the record of the run. A repeated call has the same place, so the same key."""
+def with_order_key(model, run_id):
+    """Adds a key to each order the model decides. The agent saves it with the intention, so whoever repeats the call has the same key."""
 
-    def order_part(part):
-        return supplier.order(f"{run_id}/{len(runs.steps(run_id))}", part)
+    def decide(steps):
+        step = model(steps)
+        if step.get("tool") == "order_part":
+            step = {**step, "arguments": {**step["arguments"], "key": f"{run_id}/{len(steps)}"}}
+        return step
 
-    return {**tools, "order_part": replace(tools["order_part"], do=order_part, safe_to_repeat=True)}
+    return decide
+
+
+def order_tool(supplier):
+    return Tool(lambda part, key: supplier.order(key, part), safe_to_repeat=True)
 
 
 class OutOfStock(Exception):
@@ -60,9 +68,11 @@ def reserve_part(client, db, booking_id, part):
 
 `Supplier` stands for the system of another company. It takes a key with each order. If the same key comes again, it does not order again and gives the same answer. Many payment and order services work this way; ask yours before you rely on it.
 
-`with_order_key` builds the key from the run and the place of the call in its record. A call that is repeated after a crash has the same place, so it has the same key. A second wish for the same part, in another run, has another key and is a real second order.
+`with_order_key` stands between the model and the agent. When the model decides to order, it adds a key made of the run and the place in the record. The agent of chapter 1 saves each decision before it acts, so **the key is saved together with the intention**. Whoever repeats the call later reads the same key. A second wish for the same part, in another run, has another key and is a real second order.
 
-With this, `order_part` is safe to repeat. The agent from chapter 1 does not change. It reads that the tool is safe, repeats the call, and no person is asked.
+Our first version made the key at the moment of the order, from the length of the record at that moment. That looked the same and was wrong. A slow worker could wake up after somebody else had finished the run. The record was longer by then, the key was a new one, and the chain was ordered twice. A key must be made before the action and saved, never made during it.
+
+With this, `order_part` is safe to repeat. The agent itself does not change. It reads that the tool is safe, repeats the call, and no person is asked.
 
 ## Two documents, one decision
 
@@ -73,6 +83,7 @@ Nothing in the function `both` calls a language model or another company. The dr
 ## What we tested
 
 - The agent is stopped in each of the 20 moments of chapter 1. The next process always finishes, never asks a person, and there is exactly one order.
+- A worker falls asleep with the call in its hand. Another one orders and finishes the run. The first one wakes up and calls the supplier too: there is still one order, and its step is refused.
 - The same key gives one order, two keys give two.
 - On a real MongoDB: the last part goes to one booking. A repeated booking keeps it. The next booking is refused and leaves nothing behind.
 

@@ -4,7 +4,7 @@ These are our opinions, not product facts.
 
 **"Exactly once" is made of two halves.** Try again until it worked, and make trying again harmless. The first half is easy. The second half needs a key, and the other side has to keep it.
 
-**Take the key from the place in the record, not from the content.** A key made of customer and part would stop Mira from ordering a second chain next week. A key made of a random number would be new after each crash.
+**Take the key from the place in the record, not from the content, and save it before you act.** A key made of customer and part would stop Mira from ordering a second chain next week. A key made at the moment of the call can be another one the next time. We made this mistake ourselves, and only a reader who did not know our reasons found it.
 
 **If the other side takes no key,** keep the person from chapter 1. Or look for something you can ask: many systems let you search orders by your own reference. Asking first is better than guessing, but it still leaves a small gap between the question and the order.
 

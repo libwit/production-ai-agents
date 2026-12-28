@@ -93,6 +93,21 @@ For Automated Embedding, compared with full precision (`float`), `scalar` lowers
 - Official page: https://www.mongodb.com/docs/vector-search/indexes/vector-search-type
 - Read on: 28 December 2026
 
+## Fact P12
+
+Voyage says that the vectors of its voyage-4 models (large, normal, lite and nano) are compatible with each other.
+
+- Official page: https://docs.voyageai.com/docs/embeddings
+- Read on: 28 December 2026
+
+## Fact P13
+
+Automated Embedding has been generally available on Atlas since 12 August 2026. On the self-managed Community Edition MongoDB calls it a public preview.
+
+- Official page: https://www.mongodb.com/company/blog/product-release-announcements/ai-search-for-agents-announcing-automated-embedding-atlas
+- Official page: https://www.mongodb.com/products/self-managed/community-edition
+- Read on: 28 December 2026
+
 ## Fact A7
 
 MongoDB's documentation page on agent skills lists none for embedding cost. The code repository was not checked.

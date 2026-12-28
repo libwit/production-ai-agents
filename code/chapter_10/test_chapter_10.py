@@ -15,5 +15,5 @@ def test_an_index_without_its_rule_does_not_count(db):
 
 def test_a_prepared_database_is_ready(db):
     StepStore(db).create_indexes()
-    Memories(db.memories).prepare()
+    Memories(db.memories, "north").prepare()
     assert missing_indexes(db) == []

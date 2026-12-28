@@ -104,7 +104,7 @@ class StepStore:
 
 What takes the place of the count from chapter 1 is a unique index on the pair of run and step number. Step 7 of a run can exist only once. If two processes want to write it, the database refuses the second one, and the program turns that into the same `StepAlreadyWritten`.
 
-The rules in `STEP_RULES` are checked by the database. A step without a kind, or with a kind nobody knows, is not written, no matter which program tries.
+The rules in `STEP_RULES` are checked by the database. By default it refuses a step without a kind, or with a kind nobody knows, whichever program sends it.
 
 ## The price of splitting
 

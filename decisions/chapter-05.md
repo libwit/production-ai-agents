@@ -13,9 +13,11 @@ These are our opinions, not product facts.
 5. **Try a smaller model** with your own questions, and measure before and after.
 6. **Fewer numbers in each vector, or a smaller way to store them.** This saves memory, not tokens.
 
+With the voyage-4 models there is one more way: make the stored vectors with a large model and the ones for the questions with a small one, because Voyage calls them compatible. Compared with the large model for both, this makes the searches cheaper. In our example that saves almost nothing. We have not tested what it does to the quality, and we have not checked whether Automated Embedding allows two models for one index.
+
 **Memory is the part that surprises people.** Tokens are paid once for a text that does not change. Memory is needed every hour of every month. In our example the vectors in full precision need almost four times the memory of the `scalar` ones. So the question "how are my vectors stored?" is worth more than the question "which model is two cents cheaper?".
 
-**Automated Embedding or your own calls?** For most teams of the size of Werkbank we would take Automated Embedding: less code, no fingerprint, and no gap in which a text has an old vector because somebody forgot a call. We would call the service ourselves if we need the batch price for a very large first build, a model that is not offered there, or the same vectors in a second system.
+**Automated Embedding or your own calls?** On Atlas, where it is no longer a preview, we would take Automated Embedding for most teams of the size of Werkbank: less code, no fingerprint, and no gap in which a text has an old vector because somebody forgot a call. On the Community Edition it still is a preview, so there we would call the service ourselves. We would also do that if we need the batch price for a very large first build, a model that is not offered there, or the same vectors in a second system.
 
 **Small vectors need a test, not courage.** Decide before the measurement which recall is good enough. If you look at the number first, every number looks good enough.
 

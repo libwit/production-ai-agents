@@ -79,7 +79,7 @@ def follow(collection, bookmarks, name, handle, stop_after=None):
                 return
 ```
 
-`follow` gets each new document from the database as it arrives. After each one it saves a bookmark. After a restart it goes on from the bookmark, so messages that came while nobody listened are not lost.
+`follow` gets each new document from the database as it arrives. After each one it saves a bookmark. After a restart it goes on from the bookmark. Messages that came while nobody listened are not lost, as long as the oplog, the database's own list of changes, still holds the place of the bookmark. Two gaps remain: messages from before the first bookmark, and a pause so long that the place is gone.
 
 There is a small gap between handling a message and saving the bookmark. After a crash in this gap the same message comes again. That is why `handle` must be safe to repeat, and `add` is.
 

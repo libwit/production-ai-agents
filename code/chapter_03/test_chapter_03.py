@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from chapter_03.memories import Memories
+from chapter_03.memories import Memories, SourceGone
 from conftest import needs_mongodb, wait_until
 
 NOW = datetime.now(timezone.utc)
@@ -11,7 +11,7 @@ A_WEEK = timedelta(days=7)
 
 @pytest.fixture
 def memories(db):
-    memories = Memories(db.memories)
+    memories = Memories(db.memories, "north")
     memories.prepare()
     return memories
 
@@ -37,6 +37,34 @@ def test_forgetting_also_removes_what_was_made_from_it(memories):
     memories.remember("mira", "short profile with allergy", keep_for=None, derived_from=[summary])
     memories.forget(allergy)
     assert memories.recall("mira") == ["rides a city bike"]
+
+
+def test_a_summary_of_something_forgotten_is_refused(memories):
+    allergy = memories.remember("mira", "is allergic to latex", keep_for=None)
+    jons = memories.remember("jon", "rides a race bike", keep_for=None)
+    memories.forget(allergy)  # while a model is still writing the summary
+    for source in [allergy, jons]:
+        with pytest.raises(SourceGone):
+            memories.remember("mira", "a summary", keep_for=None, derived_from=[source])
+
+
+def test_two_shops_can_know_a_mira_each(db, memories):
+    south = Memories(db.memories, "south")
+    note = south.remember("mira", "owes 400 euros", keep_for=None)
+    memories.remember("mira", "rides a city bike", keep_for=None)
+    memories.forget(note)
+    assert memories.recall("mira") == ["rides a city bike"]
+    assert memories.forget_customer("mira") == 1
+    assert south.recall("mira") == ["owes 400 euros"]
+
+
+def test_a_summary_dies_with_the_first_of_its_sources(memories):
+    waits = memories.remember("mira", "waits for a chain", keep_for=A_WEEK, now=NOW)
+    bike = memories.remember("mira", "rides a city bike", keep_for=None, now=NOW)
+    summary = memories.remember("mira", "city bike, waits for a chain", keep_for=None, derived_from=[waits, bike], now=NOW)
+    memories.remember("mira", "short profile", keep_for=2 * A_WEEK, derived_from=[summary], now=NOW)
+    assert len(memories.recall("mira", now=NOW)) == 4
+    assert memories.recall("mira", now=NOW + A_WEEK) == ["rides a city bike"]
 
 
 def test_forgetting_a_customer_leaves_the_others(memories):

@@ -24,7 +24,7 @@ def missing_indexes(db):
     return problems
 ```
 
-Two indexes in this book do not make anything faster. They are rules. One makes sure that a step exists only once, the other lets memories end. If they are missing, no program stops and no test on the developer's computer turns red. So the check asks the real database and names the consequence in plain words.
+Two indexes in this book are more than a way to be faster. They are rules. One makes sure that a step exists only once, the other lets memories end. If they are missing, no program stops and no test on the developer's computer turns red. So the check asks the real database and names the consequence in plain words.
 
 It compares the fields **and** the rule. An index on the right fields that is not unique counts as missing.
 

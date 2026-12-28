@@ -49,11 +49,11 @@ Without `MONGODB_URI` the tests use a stand-in in memory. **The stand-in checks 
 With a MongoDB 8.2 or later that has search, all tests run. On 8.0 one test is skipped, because our local 8.0 refused `$rankFusion`; `programs/chapter-04.md` has the details. One way is MongoDB's own image for local work:
 
 ```
-docker run -d -p 27017:27017 mongodb/mongodb-atlas-local:8.3.18
+docker run -d -p 127.0.0.1:27017:27017 mongodb/mongodb-atlas-local:8.3.18
 MONGODB_URI="mongodb://localhost:27017/?directConnection=true" .venv/bin/python -m pytest -rs
 ```
 
-The tests make a database with a random name and remove only that one. The same tests run here on GitHub after every change, against MongoDB 8.0 and 8.3.
+This database has no password, so it listens on your own computer only. The tests make a database with a random name and remove only that one. The same tests run here on GitHub after every change, against MongoDB 8.0 and 8.3.
 
 ## The cost estimator
 

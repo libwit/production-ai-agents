@@ -23,7 +23,7 @@ The book follows Werkbank from the demo to the launch. In each part something go
 5. Nobody can say what the search costs.
 6. A customer's message persuades the agent to look into another shop.
 
-None of these is a fault of the language model. A better model would not repair one of them. Each is repaired in the way the data is stored and asked for.
+None of these is a fault of the language model. A better model would repair none of them. Each is repaired in the way the data is stored and asked for.
 
 ## What you need to follow along
 

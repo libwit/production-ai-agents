@@ -130,7 +130,7 @@ def save_text(collection, document_id, text, model, embed):
     return True
 ```
 
-This is for programs that call an embedding service themselves. A fingerprint of the model and the text stands beside the vector. If both are the same as before, nothing is sent and nothing is paid. The model is part of the fingerprint, because the vectors of two models cannot be compared.
+This is for programs that call an embedding service themselves. A fingerprint of the model and the text stands beside the vector. If both are the same as before, nothing is sent and nothing is paid. The model is part of the fingerprint, because vectors of different models usually cannot be compared. The voyage-4 models are an exception: Voyage says that their vectors are compatible with each other.
 
 Text, fingerprint and vector are written in one update of one document. So a text can never stand beside the vector of an older text.
 

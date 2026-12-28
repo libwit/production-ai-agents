@@ -16,7 +16,7 @@ These are our opinions, not product facts.
 
 **What it does not solve.** Two things are open at the end of this chapter, and the reader should know both:
 
-1. A second process that starts while the first one is still working sees the same open order and asks a person too early. The lease in chapter 7 solves this.
+1. A second process that starts while the first one is still working sees the same open order and asks a person too early. The lease in chapter 7 makes this rare.
 2. A person must decide in 4 of the 20 moments. The order key in chapter 6 brings this down to none.
 
 **A ready-made framework or your own few lines?** MongoDB offers a package that saves the state of a LangGraph agent. If you already use LangGraph, look at it first. Even then you must answer the question of this chapter yourself: which of your tools may be repeated? No package knows that about your supplier.
