@@ -1,0 +1,8 @@
+{
+  "documents": 1000000,
+  "tokens_per_document": 500,
+  "new_documents_per_month": 20000,
+  "rewritten_documents_per_month": 100000,
+  "queries_per_month": 300000,
+  "tokens_per_query": 30
+}

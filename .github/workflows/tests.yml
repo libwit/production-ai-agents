@@ -1,0 +1,50 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stand-in:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r code/requirements.txt
+      - run: python -m pytest -rs
+        working-directory: code
+      - run: node --test scripts/estimate.test.mjs
+        working-directory: skills/embedding-cost-estimator
+
+  real-mongodb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mongodb: ["8.0.40", "8.3.18"]
+    services:
+      mongodb:
+        image: mongodb/mongodb-atlas-local:${{ matrix.mongodb }}
+        ports:
+          - 27017:27017
+    env:
+      MONGODB_URI: mongodb://localhost:27017/?directConnection=true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r code/requirements.txt
+      - name: Which MongoDB is this?
+        run: python -c "import os, pymongo; print(pymongo.version, pymongo.MongoClient(os.environ['MONGODB_URI']).server_info()['version'])"
+      - run: python -m pytest -rsP --durations=15
+        working-directory: code

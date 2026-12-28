@@ -1,0 +1,40 @@
+{
+  "read_on": "2026-12-28",
+  "currency": "USD",
+  "unit": "per 1,000,000 tokens",
+  "routes": {
+    "atlas": {
+      "name": "Automated Embedding in Atlas",
+      "source": "https://www.mongodb.com/docs/vector-search/crud-embeddings/automated-embedding/billing.md",
+      "models": {
+        "voyage-4-lite": 0.02,
+        "voyage-4": 0.06,
+        "voyage-4-large": 0.12,
+        "voyage-code-4": 0.12,
+        "voyage-code-3": 0.18
+      },
+      "free_tokens_once_per_model": 200000000,
+      "fixed_region_factor": 1.1
+    },
+    "voyage": {
+      "name": "Voyage API called directly",
+      "source": "https://docs.voyageai.com/docs/pricing",
+      "models": {
+        "voyage-4-lite": 0.02,
+        "voyage-4": 0.06,
+        "voyage-4-large": 0.12,
+        "voyage-code-4": 0.12
+      },
+      "free_tokens_once_per_model": 200000000,
+      "batch_factor": 0.67
+    }
+  },
+  "context_window_tokens": 32000,
+  "dimensions": [256, 512, 1024, 2048],
+  "dimensions_source": "https://docs.voyageai.com/docs/embeddings",
+  "memory_divisor": { "float": 1, "scalar": 3.75, "binary": 24 },
+  "memory_default": { "scalar": "default of Automated Embedding", "float": "default for your own vectors" },
+  "memory_default_source": "https://www.mongodb.com/docs/vector-search/indexes/vector-search-type.md",
+  "memory_headroom_factor": 1.1,
+  "memory_source": "https://www.mongodb.com/docs/vector-search/deployment/deployment-options.md"
+}
